@@ -1,0 +1,223 @@
+body:not(.show) {
+  grid-template-rows: 54px minmax(0, 1fr) 266px;
+  min-height: 740px;
+}
+main {
+  grid-template-columns: 226px minmax(0, 1fr) 312px;
+}
+.show main {
+  grid-template-columns: 1fr;
+}
+#director {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+#director h3 {
+  margin-bottom: 5px;
+  color: #f4f6fa;
+}
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+}
+#pickLayer {
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+#director summary {
+  cursor: pointer;
+  color: #aeb6c6;
+  padding: 10px 0 0;
+  font-size: 12px;
+}
+#director p {
+  margin: 5px 0;
+}
+#kfFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 9px;
+}
+#kfFields label {
+  font-size: 12px;
+  margin: 5px 0;
+}
+#kfFields input {
+  width: 72px;
+}
+#curvePlot {
+  background: #13161c;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  display: block;
+  width: 100%;
+  touch-action: none;
+}
+#curvePlot circle {
+  cursor: grab;
+  stroke: #171b21;
+  stroke-width: 2;
+}
+#bezNums {
+  font:
+    11px Menlo,
+    monospace;
+  display: block;
+  text-align: center;
+  margin-top: 6px;
+}
+#kfBar {
+  height: 43px;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  gap: 8px;
+  border-block: 1px solid var(--line);
+}
+#kfBar button {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+#keyRail {
+  position: relative;
+  height: 30px;
+  flex: 1;
+  margin: 0 12px;
+  cursor: crosshair;
+  touch-action: none;
+  background:
+    linear-gradient(transparent 47%, #464b58 47% 54%, transparent 54%),
+    repeating-linear-gradient(to right, #424853 0 1px, transparent 1px 12.5%)
+      center/100% 9px no-repeat;
+}
+#keyRail .diamond {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  top: 9px;
+  transform: translateX(-50%) rotate(45deg);
+  padding: 0;
+  border-radius: 2px;
+  background: #aeb7c9;
+  border: 1px solid #16191e;
+  cursor: ew-resize;
+}
+#keyRail .chosen {
+  background: var(--a);
+  box-shadow: 0 0 0 2px #bdf47344;
+}
+#needle {
+  position: absolute;
+  top: 2px;
+  height: 26px;
+  width: 2px;
+  background: white;
+  pointer-events: none;
+}
+#pickMode {
+  position: absolute;
+  left: 16px;
+  top: 46px;
+  z-index: 4;
+}
+.show #pickMode,
+.show #selectionBox {
+  display: none;
+}
+#selectionBox {
+  pointer-events: none;
+  position: absolute;
+  z-index: 4;
+  outline: 2px solid var(--a);
+  box-shadow: 0 0 0 3px #0c161e77;
+}
+body.picking:not(.show) #phone,
+body.picking:not(.show) #stage,
+body.picking:not(.show) #stage .touch {
+  cursor: crosshair !important;
+}
+dialog {
+  color: inherit;
+  background: #20232b;
+  border: 1px solid #494f5e;
+  border-radius: 12px;
+  padding: 22px;
+  width: min(540px, 90vw);
+  max-height: 85vh;
+}
+dialog::backdrop {
+  background: #07090d99;
+}
+dialog pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #d2dbe7;
+  line-height: 1.65;
+  max-height: 50vh;
+  overflow: auto;
+}
+dialog progress {
+  width: 100%;
+  accent-color: var(--a);
+  margin: 15px 0;
+}
+#director [disabled] {
+  cursor: default;
+  opacity: 0.5;
+}
+@media (max-width: 1100px) {
+  main {
+    grid-template-columns: 205px minmax(0, 1fr) 290px;
+  }
+  #size {
+    display: none;
+  }
+  #pickMode,
+  #full {
+    font-size: 11px;
+    padding: 6px;
+    left: 6px;
+    top: 8px;
+  }
+  #full {
+    left: auto;
+    right: 6px;
+  }
+}
+#kfBar {
+  position: relative;
+  padding: 0 6px;
+  gap: 3px;
+}
+#kfBar button {
+  padding: 5px 6px;
+}
+#kfBar > small {
+  display: none;
+}
+#keyRail {
+  position: absolute;
+  left: 168px;
+  right: 1px;
+  margin: 0;
+}
+#keyRail .diamond:last-child[style*="100%"] {
+  margin-left: -6px;
+}
+#keyRail #needle {
+  max-width: 100%;
+}
+#curvePlot {
+  overflow: visible;
+}
+#right h2 {
+  font-size: 16px;
+}
+#pickLayer {
+  max-width: 100%;
+}
+#directorModal .duo button {
+  min-height: 34px;
+}

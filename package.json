@@ -1,0 +1,19 @@
+{
+  "name": "motion-director-studio",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "npm run build && node smoke.cjs"
+  },
+  "dependencies": {
+    "animejs": "3.2.2",
+    "gifenc": "1.0.3",
+    "vis-timeline": "7.7.3"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1",
+    "prettier": "3.6.2"
+  },
+  "license": "MIT"
+}

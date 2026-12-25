@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN" data-mode="edit"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>动效工作台 · Motion Director</title>
+<style>/*VIS*/
+/*CSS*/</style>
+<body>
+<header><b><i>◩</i> 动效工作台</b><span>Motion Director　/　交互动效</span><small id="dirty">原始版本</small><div class="fill"></div><button id="undo" title="撤销">↶</button><button id="redo" title="重做">↷</button><button id="clear">新建</button><button id="refresh">导入图层</button><button id="load">打开方案</button><button id="saveConfig">保存方案</button><button class="accent" id="publish">导出 H5 ↗</button></header>
+<main>
+<aside><h3>画板 <small id="total"></small></h3><select id="pages"></select><button id="newPage">＋ 新画板</button><button id="newText">＋ 文本</button><h3>动效轨道</h3><div id="list"></div><p>全屏后点按或上滑翻页，下滑返回。</p></aside>
+<section id="canvas"><small id="size">750 × 1624</small><button id="pickMode" title="开启后在画面中点选图层">⌖ 点选素材</button><button id="full">全屏预演 ⛶</button><div id="phone"><div id="stage"></div><div id="selectionBox" hidden></div></div><button id="exit">返回编辑</button></section>
+<aside id="right"><!--DIRECTOR--><h3>动效属性 <small id="num"></small></h3><h2 id="name"></h2><div id="props"></div><h3>画面素材</h3><div id="assets"></div></aside>
+</main>
+<footer><div id="bar"><button id="reset" title="回到起点">|◀</button><button id="play" class="accent">▶ 播放</button><output id="clock"></output><div class="fill"></div><small>拖动色条调整起点，拖动两端改变时长</small><select id="speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option></select></div><div id="kfBar"><button id="addKey">＋ 关键帧</button><button id="delKey">删除</button><button id="prevKey">‹</button><button id="nextKey">›</button><div id="keyRail" title="单击定位，双击加帧，拖动菱形调整时间"></div><small>4.00 s</small></div><div id="timeline"></div></footer>
+<dialog id="directorModal"></dialog><input type="file" hidden id="file"><div id="toast" role="status"></div>
+<script id="source" type="application/json"><!--DATA--></script><script id="initial" type="application/json">null</script><script id="notice" type="application/json"><!--LICENSE--></script>
+<!--LIB--><!--APP--></body></html>

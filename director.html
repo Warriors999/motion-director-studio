@@ -1,0 +1,60 @@
+<section id="director">
+  <h3>导演台 <small id="layerSize"></small></h3>
+  <select id="pickLayer" aria-label="选择独立素材"></select>
+  <div class="duo">
+    <button class="accent" id="gifOut">导出 GIF ↓</button
+    ><button id="specOut">开发标注</button>
+  </div>
+  <details id="gifOptions">
+    <summary>导出设置 · <span id="gifInfo"></span></summary>
+    <div class="duo">
+      <select id="resolution" aria-label="输出比例">
+        <option value="1">原尺寸</option>
+        <option value=".5">半尺寸</option></select
+      ><select id="fps" aria-label="帧率">
+        <option value="0">自动帧率</option>
+        <option>12</option>
+        <option>20</option>
+        <option>25</option>
+      </select>
+    </div>
+    <label
+      >时长 ms<input
+        id="lengthMs"
+        type="number"
+        min="100"
+        max="12000"
+        step="10"
+    /></label>
+    <div class="duo">
+      <select id="matte" aria-label="背景">
+        <option value="">透明底</option>
+        <option value="#fff">白底</option>
+        <option value="#111">黑底</option></select
+      ><select id="repeatGif" aria-label="循环">
+        <option value="0">循环播放</option>
+        <option value="-1">仅播一次</option>
+      </select>
+    </div>
+    <p>仅导出所选素材。透明 GIF 使用单级透明，淡入或柔光建议选实色底。</p>
+  </details>
+  <h3>关键帧 <small id="kfTip"></small></h3>
+  <div id="kfFields"></div>
+  <div id="curveBox">
+    <div class="duo">
+      <select id="curveMode" aria-label="到下一帧的缓动">
+        <option value="smooth">柔和进出</option>
+        <option value="out">减速</option>
+        <option value="linear">线性</option>
+        <option value="back">回弹</option>
+        <option value="custom">自定义</option></select
+      ><small>到下一帧</small>
+    </div>
+    <svg
+      id="curvePlot"
+      viewBox="0 0 260 124"
+      aria-label="拖动两个控制点调整贝塞尔曲线"
+    ></svg
+    ><small id="bezNums"></small>
+  </div>
+</section>
