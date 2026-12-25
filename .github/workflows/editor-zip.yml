@@ -1,0 +1,36 @@
+name: Attach offline editor
+on:
+  release:
+    types: [published, released]
+permissions:
+  contents: write
+concurrency: editor-zip-${{ github.event.release.id }}
+jobs:
+  package:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build and verify the standalone archive
+        run: |
+          npm ci --ignore-scripts
+          node build.cjs
+          test -s dist/index.html
+          mkdir -p Motion-Director-Studio/dist
+          cp dist/index.html Motion-Director-Studio/dist/
+          cp link.cjs LICENSE THIRD_PARTY.txt README.md README.en.md Motion-Director-Studio/
+          zip -qr Motion-Director-Studio.zip Motion-Director-Studio
+          unzip -tq Motion-Director-Studio.zip
+      - name: Attach the stable download name
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if ! gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fxq Motion-Director-Studio.zip; then
+            gh release upload "$TAG" Motion-Director-Studio.zip
+          fi

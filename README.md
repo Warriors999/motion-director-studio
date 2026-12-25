@@ -1,29 +1,22 @@
 # Motion Director Studio · 动效工作台
 
-[v0.2.0 更新记录](CHANGELOG.zh.md) · [下载可直接打开的工作台](https://github.com/Warriors999/motion-director-studio/releases/tag/v0.2.0)
+**[⬇️ 直接下载最新版 ZIP](https://github.com/Warriors999/motion-director-studio/releases/latest/download/Motion-Director-Studio.zip)**　｜　**[📖 使用教程](#使用教程)**
 
-在浏览器里给分层图片和文字编排动效，预演竖屏交互，单独导出图层 GIF 和开发标注。示例光环和渐变由 Canvas 在本机绘制。
+解压后用桌面 Chrome 打开 `dist/index.html`，即可离线使用。无需安装 Node.js。
 
-[English guide](README.en.md) · [MIT](LICENSE) · [第三方许可](THIRD_PARTY.txt)
+给图片和文字添加关键帧，预演多页交互，导出单层 GIF、独立 H5 和开发标注。
 
-## 本地运行
+[English](README.en.md) · [更新记录](CHANGELOG.zh.md) · [历史版本](https://github.com/Warriors999/motion-director-studio/releases) · [MIT](LICENSE) · [第三方许可](THIRD_PARTY.txt)
 
-安装 Node.js 22 或更高版本，在仓库根目录执行
+## 使用教程
 
-```sh
-npm ci
-npm run build
-```
-
-用桌面 Chrome 打开 `dist/index.html`。构建完成后可以离线使用，无需服务器。界面语言为中文。
-
-## 试做一个旋转光环
+### 试做一个旋转光环
 
 1. 选中「光环」，点击时间轴左侧的回到起点按钮，添加关键帧。
 2. 在关键帧轨道上双击 1 秒处，将旋转设为 180°。返回上一帧，调整通向下一帧的曲线。
 3. 按空格预览。在「导演台」导出当前图层 GIF，或打开「开发标注」下载包含画板坐标、导出边界和缓动参数的 JSON。
 
-## 换成自己的图层
+### 换成自己的图层
 
 - 点击「新建」，再点「导入图层」。图片按文件名自然顺序从底到顶排列，建议用 01、02 编号。支持 PNG、JPEG、WebP 和 GIF，每张最多 15 MB。删除不需要的占位文字即可。
 - 画板为 750 × 1624 px。设计工具中按相同画板范围导出的透明 PNG 会保持相对位置。裁切过的图片默认居中，可修改 X、Y、宽和高。点选模式下按住 Alt 点击可以切换重叠图层。
@@ -34,20 +27,16 @@ npm run build
 
 GIF 导出针对单个图层，透明度只有开和关。柔光、半透明效果建议选择实色底。编辑动态 GIF 后重新编码需要浏览器支持 ImageDecoder。大型图层超出内存保护限制时可降低帧率或选择半尺寸。当前不直接解析 Sketch 或 AE 工程。
 
-## 验证
-
-```sh
-npx playwright install chromium
-npm test
-```
-
-已安装 Chrome 的 macOS 或 Linux 用户也可直接执行 `CHROME=1 npm test`。测试覆盖关键帧、曲线、开发标注、GIF 下载和重新导入、方案载入与 H5 回放。构建和测试产物均位于 dist 目录。
-
 ## Vibe Motion 本地联动
 
-macOS 双击 `启动动态工作台.command`，或在安装依赖后运行 `npm start` 并打开 http://127.0.0.1:4178/ 。保持终端运行。直接打开 dist/index.html 只使用内置方案。
+如需自动读取 [Vibe Motion](https://github.com/Warriors999/vibe-motion) 的本地规则，请先安装 Node.js 22 或更高版本。
 
-默认读取同级的 `vibe motion` 目录，也可执行 `VIBE_MOTION_DIR="/path/to/vibe motion" npm start`。工作台只在本机回环地址提供编辑器和参数。无需复制素材或加载其他项目的脚本。
+- **免构建 ZIP**　进入含有 `link.cjs` 的解压目录，运行 `node link.cjs`。
+- **源码版**　安装依赖后运行 `npm start`，macOS 也可双击 `启动动态工作台.command`。
+
+保持终端运行，打开 [本地联动工作台](http://127.0.0.1:4178/)。直接打开 HTML 时使用内置方案。
+
+默认读取同级的 `vibe motion` 目录，也可执行 `VIBE_MOTION_DIR="/path/to/vibe motion" node link.cjs`。工作台只在本机回环地址提供编辑器和参数。无需复制素材或加载其他项目的脚本。
 
 点击左侧「动效编排」，选择轻柔上移、弹性落位、侧滑回正或联动曲线。勾选当前画板图层，调整强度、时长和错峰。预演不会提交修改。应用会替换所选层的原预设与关键帧，支持整体撤销。时间轴上的新色条支持整体移动和拉伸。每页最长 4 秒，图层较多时自动压缩错峰间隔。
 
@@ -65,3 +54,23 @@ macOS 双击 `启动动态工作台.command`，或在安装依赖后运行 `npm 
 ```
 
 每个预设 2 至 60 帧，at 从 0 严格递增到 1，间隔至少 0.01。可指定 x、y（像素）、angle（度）、zoom 和 alpha（百分比）、bez（四个贝塞尔参数）。需要新渲染器的特效需另写适配。面板内导出的是另一种用途的 JSON，按当前图层 ID 保存毫秒关键帧，适合在同一个工程中往返修改，不含图像与文案。
+
+## 从源码构建
+
+使用 Node.js 22 或更高版本，在仓库根目录执行
+
+```sh
+npm ci
+npm run build
+```
+
+用桌面 Chrome 打开 `dist/index.html`。
+
+## 验证
+
+```sh
+npx playwright install chromium
+npm test
+```
+
+已安装 Chrome 的 macOS 或 Linux 用户也可直接执行 `CHROME=1 npm test`。测试覆盖关键帧、曲线、开发标注、GIF 下载和重新导入、方案载入与 H5 回放。构建和测试产物均位于 dist 目录。
