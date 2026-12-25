@@ -4,7 +4,8 @@
   "version": "0.1.0",
   "scripts": {
     "build": "node build.cjs",
-    "test": "npm run build && node smoke.cjs"
+    "test": "npm run build && node smoke.cjs && node link-test.cjs",
+    "start": "node build.cjs && node link.cjs"
   },
   "dependencies": {
     "animejs": "3.2.2",

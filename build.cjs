@@ -14,7 +14,8 @@ const libs =
   script(dep(vis + "standalone/umd/vis-timeline-graph2d.min.js"));
 const app = read("app.js").replace(
   "/*STUDIO_MODULES*/",
-  () => read("project.js") + "\n" + read("director.js"),
+  () =>
+    read("project.js") + "\n" + read("director.js") + "\n" + read("arrange.js"),
 );
 let html = read("shell.html");
 for (const [marker, value] of Object.entries({

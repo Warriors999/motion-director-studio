@@ -221,3 +221,96 @@ dialog progress {
 #directorModal .duo button {
   min-height: 34px;
 }
+#arrange {
+  width: 100%;
+  margin: 16px 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--a);
+  background: #263322;
+  border-color: #49623b;
+  padding: 10px;
+}
+#arrange small {
+  font: 11px Menlo;
+  color: var(--a);
+  letter-spacing: 1px;
+}
+#linkState,
+#syncState {
+  font-size: 11px;
+  color: #b3bac6;
+}
+#orchestrator {
+  margin: 0;
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: min(314px, 31vw);
+  max-height: calc(100dvh - 24px);
+  padding: 18px;
+  border-radius: 9px;
+  box-shadow: 0 12px 38px #0006;
+}
+#orchestrator::backdrop {
+  background: linear-gradient(
+    90deg,
+    #11141a99,
+    transparent 33%,
+    transparent 67%,
+    #11141a55
+  );
+}
+#orchestrator .vhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 17px;
+}
+#orchestrator button {
+  font-size: 12px;
+}
+#orchestrator output {
+  color: var(--a);
+  font: 12px Menlo;
+}
+#orchestrator .duo {
+  display: flex;
+  gap: 7px;
+  margin-top: 9px;
+}
+#orchestrator .duo button {
+  flex: 1;
+}
+#targets {
+  max-height: 21vh;
+  overflow: auto;
+}
+#targets label {
+  justify-content: start;
+  cursor: pointer;
+  margin: 0;
+  padding: 6px 0;
+  border-bottom: 1px solid #353942;
+}
+#targets span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#targets small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+#targets input {
+  accent-color: var(--a);
+}
+#summary {
+  color: #c4cad3;
+  line-height: 1.6;
+}
+#discard,
+#only {
+  padding: 4px 8px;
+}

@@ -471,12 +471,10 @@ function makeTimeline() {
     timeline = null;
   }
   base = Math.min(Math.floor(active / 4) * 4, Math.max(0, tracks.length - 4));
-  const group = names
-    .slice(base, base + 4)
-    .map((v, j) => ({
-      id: j + base,
-      content: v.slice(0, 10).replace(/[<>&]/g, " "),
-    }));
+  const group = names.slice(base, base + 4).map((v, j) => ({
+    id: j + base,
+    content: v.slice(0, 10).replace(/[<>&]/g, " "),
+  }));
   items = new vis.DataSet(group.map((g) => item(g.id)));
   timeline = new vis.Timeline($("timeline"), items, group, {
     rtl: false,
@@ -506,7 +504,23 @@ function makeTimeline() {
       let s = Math.max(0, +it.start),
         d = Math.min(4000, +it.end) - s;
       if (d < 100) return done(null);
-      mark();
+      const old = tracks[it.id],
+        keys = framesFor(String(it.id));
+      // A generated clip has no extra preset. Keep its keyframes attached when dragged.
+      if (
+        old.type === "still" &&
+        keys.length >= 2 &&
+        keys[0].ms === old.s &&
+        keys.at(-1).ms === old.s + old.d
+      ) {
+        const times = keys.map((key) =>
+          Math.round(s + ((key.ms - old.s) * d) / old.d),
+        );
+        if (times.some((ms, i) => i && times[i - 1] >= ms)) return done(null);
+        mark();
+        keys.forEach((key, i) => (key.ms = times[i]));
+        directorStamp = "";
+      } else mark();
       Object.assign(tracks[it.id], { s, d });
       done(item(it.id));
       select(it.id);
@@ -649,6 +663,7 @@ window.onkeydown = (e) => {
   if (
     packing ||
     $("directorModal").open ||
+    $("orchestrator").open ||
     /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)
   )
     return;

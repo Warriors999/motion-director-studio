@@ -51,7 +51,7 @@ function validKeys(v) {
           f.bez.every(
             (x, j) =>
               Number.isFinite(x) &&
-              (j % 2 ? x >= -0.5 && x <= 1.5 : x >= 0 && x <= 1),
+              (j % 2 ? x >= -1 && x <= 1.5 : x >= 0 && x <= 1),
           ),
       ),
   );
@@ -422,7 +422,7 @@ function installDirector() {
         svg.getScreenCTM().inverse(),
       );
       f.bez[j] = +clampD((p.x - 20) / 220, 0, 1).toFixed(2);
-      f.bez[j + 1] = +clampD((90 - p.y) / 56, -0.5, 1.5).toFixed(2);
+      f.bez[j + 1] = +clampD((90 - p.y) / 56, -1, 1.5).toFixed(2);
       plot(f);
     };
     svg.onlostpointercapture = () => {

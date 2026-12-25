@@ -1,5 +1,7 @@
 # Motion Director Studio · 动效工作台
 
+[v0.2.0 更新记录](CHANGELOG.zh.md) · [下载可直接打开的工作台](https://github.com/Warriors999/motion-director-studio/releases/tag/v0.2.0)
+
 在浏览器里给分层图片和文字编排动效，预演竖屏交互，单独导出图层 GIF 和开发标注。示例光环和渐变由 Canvas 在本机绘制。
 
 [English guide](README.en.md) · [MIT](LICENSE) · [第三方许可](THIRD_PARTY.txt)
@@ -40,3 +42,26 @@ npm test
 ```
 
 已安装 Chrome 的 macOS 或 Linux 用户也可直接执行 `CHROME=1 npm test`。测试覆盖关键帧、曲线、开发标注、GIF 下载和重新导入、方案载入与 H5 回放。构建和测试产物均位于 dist 目录。
+
+## Vibe Motion 本地联动
+
+macOS 双击 `启动动态工作台.command`，或在安装依赖后运行 `npm start` 并打开 http://127.0.0.1:4178/ 。保持终端运行。直接打开 dist/index.html 只使用内置方案。
+
+默认读取同级的 `vibe motion` 目录，也可执行 `VIBE_MOTION_DIR="/path/to/vibe motion" npm start`。工作台只在本机回环地址提供编辑器和参数。无需复制素材或加载其他项目的脚本。
+
+点击左侧「动效编排」，选择轻柔上移、弹性落位、侧滑回正或联动曲线。勾选当前画板图层，调整强度、时长和错峰。预演不会提交修改。应用会替换所选层的原预设与关键帧，支持整体撤销。时间轴上的新色条支持整体移动和拉伸。每页最长 4 秒，图层较多时自动压缩错峰间隔。
+
+工作台打开时每 10 秒检查本地 VERSION、PROMPTS.md 的四参数曲线表和 P05 按 30 fps 换算的错峰间隔。编排面板打开时暂停更新。只接受兼容格式，读取失败时沿用缓存或内置方案。更新仅影响之后的编排。不会自动拉取 GitHub、执行外部代码、调用模型或修改已保存的工程。
+
+### 新增兼容预设
+
+在 Vibe Motion 根目录可选放置 `motion-director.json`。例如
+
+```json
+{"schema":1,"presets":[{"name":"轻推","frames":[
+  {"at":0,"x":-35,"alpha":0,"bez":[0.16,1,0.3,1]},
+  {"at":0.75,"x":3},{"at":1,"x":0}
+]}]}
+```
+
+每个预设 2 至 60 帧，at 从 0 严格递增到 1，间隔至少 0.01。可指定 x、y（像素）、angle（度）、zoom 和 alpha（百分比）、bez（四个贝塞尔参数）。需要新渲染器的特效需另写适配。面板内导出的是另一种用途的 JSON，按当前图层 ID 保存毫秒关键帧，适合在同一个工程中往返修改，不含图像与文案。
